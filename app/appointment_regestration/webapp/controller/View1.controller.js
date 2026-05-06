@@ -341,6 +341,7 @@ sap.ui.define([
                         sPatientID = sID;
                         console.log("Created Patient ID:", sID);
 
+                        
                         sap.m.MessageToast.show("Patient created successfully ✅");
                         oPatientModel.setProperty("/PatientsFormDetails", []);
                     })
