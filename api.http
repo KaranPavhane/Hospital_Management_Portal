@@ -1,0 +1,84 @@
+GET http://localhost:4004/odata/v4/my/Patients
+
+###
+GET http://localhost:4004/odata/v4/my/Patients?$filter=firstName eq 'Akash'
+###
+POST http://localhost:4004/odata/v4/my/Patients
+Content-Type: application/json
+
+{
+    "firstName"    : "Akash",
+    "lastName"     : "Jawanjalkar",
+    "dateOfBirth"  : "2002-02-14",
+    "gender"       : "Male",
+    "phone"        : "9832983292",
+    "email"        : "Akash@gmail.com",
+    "address"      : "Balewadi, Pune",
+    "bloodGroup"   : "AB+"
+}
+
+
+###
+GET http://localhost:4004/odata/v4/my/Doctors
+
+
+###
+POST http://localhost:4004/odata/v4/my/Doctors
+Content-Type: application/json
+
+{
+        "firstName"    :  "Nikita",
+        "lastName"     : "Jadhao",
+        "specialization" : "Counsiling Specialist",
+        "phone"        : "8723298729",
+        "email"        : "NikitaJadhao@gmail.com",
+        "experience"   : 8
+}
+
+
+###
+GET http://localhost:4004/odata/v4/my/Departments
+
+
+###
+POST http://localhost:4004/odata/v4/my/Departments
+Content-Type: application/json
+
+{
+        "name"         : "Counsiling Specialist",
+        "location"     : "Buldana"
+
+}
+
+
+
+
+###
+GET http://localhost:4004/odata/v4/my/Rooms
+
+
+
+###
+POST http://localhost:4004/odata/v4/my/Rooms
+Content-Type: application/json
+
+{
+        "roomNumber" : "115",
+        "type"       : "Private", 
+        "status"     : "Available"  
+}
+
+
+
+###
+GET http://localhost:4004/odata/v4/my/Appointments
+
+###
+GET http://localhost:4004/odata/v4/my/Appointments?$expand=patient,doctor
+
+###
+GET http://localhost:4004/odata/v4/my/Admissions
+
+###
+
+GET http://localhost:4004/odata/v4/my/Admissions?$expand=patient($select=firstName,lastName,dateOfBirth),room

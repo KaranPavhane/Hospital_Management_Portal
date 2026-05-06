@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<SelectDialog
+		id="selectDialog"
+		title="Patient List"
+		items="{DetailsModel>/PatientsDetails}"
+		liveChange=".onValueHelpSearch"
+		confirm=".onValueHelpConfirm"
+		cancel=".onValueHelpClose">
+		<StandardListItem
+			title="{DetailsModel>firstName} {DetailsModel>lastName}"
+			description="{DetailsModel>email}" />
+	</SelectDialog>
+</core:FragmentDefinition>

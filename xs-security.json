@@ -1,0 +1,7 @@
+{
+  "xsappname": "Hospital_Management_System",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [],
+  "role-templates": []
+}

@@ -1,0 +1,326 @@
+<mvc:View
+    controllerName="appointmentregestration.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <IconTabBar
+            id="idIconTabBarMulti"
+            expanded="{device>/isNoPhone}"
+            class="sapUiResponsiveContentPadding"
+            selectedKey="newAppointment"
+            select=".onChangeIconTabFilter"
+        >
+            <items>
+                <IconTabFilter
+                    icon="sap-icon://customer-order-entry"
+                    iconColor="Critical"
+                    text="New Appointment"
+                    design="Horizontal"
+                    key="newAppointment"
+                >
+                    <Panel>
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title text="Patient Entry" />
+                                <ToolbarSpacer />
+                                <SegmentedButton
+                                    id="oldNewSelectionsPatientID"
+                                    selectedKey="old"
+                                    selectionChange=".onSelectChange"
+                                >
+                                    <items>
+                                        <SegmentedButtonItem
+                                            text="Old Patient"
+                                            key="old"
+                                        />
+                                        <SegmentedButtonItem
+                                            text="New Patient"
+                                            key="new"
+                                        />
+                                    </items>
+                                </SegmentedButton>
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <VBox class="sapUiSmallMargin">
+                            <HBox justifyContent="SpaceBetween">
+                                <!-- LEFT SIDE -->
+                                <VBox
+                                    width="48%"
+                                    alignItems="Center"
+                                >
+                                    <HBox alignItems="Center">
+                                        <Label
+                                            text="First Name"
+                                            width="120px"
+                                            required="true"
+                                        />
+                                        <Input
+                                            id="firstNameId"
+                                            value="{PatientsFormDetailsModel>/PatientsFormDetails/firstName}"
+                                            placeholder="Enter First Name"
+                                            showValueHelp="true"
+                                            valueHelpRequest=".onPatientFirstNameValueHelpRequest"
+                                            width="250px"
+                                        />
+                                    </HBox>
+
+                                    <HBox alignItems="Center">
+                                        <Label
+                                            text="Date of Birth"
+                                            width="120px"
+                                            required="true"
+                                        />
+                                        <DatePicker
+                                            id="dateOfBirthId"
+                                            value="{PatientsFormDetailsModel>/PatientsFormDetails/dateOfBirth}"
+                                            valueFormat="yyyy-MM-dd"
+                                            width="250px"
+                                            displayFormat="dd/MM/yyyy"
+                                        />
+                                    </HBox>
+
+                                    <HBox alignItems="Center">
+                                        <Label
+                                            text="Phone"
+                                            width="120px"
+                                        />
+                                        <Input
+                                            id="phoneId"
+                                            value="{PatientsFormDetailsModel>/PatientsFormDetails/phone}"
+                                            type="Tel"
+                                            maxLength="10"
+                                            width="250px"
+                                            placeholder="Enter Phone Number"
+                                        />
+                                    </HBox>
+
+                                    <HBox alignItems="Start">
+                                        <Label
+                                            text="Address"
+                                            width="120px"
+                                        />
+                                        <TextArea
+                                            id="addressId"
+                                            value="{PatientsFormDetailsModel>/PatientsFormDetails/address}"
+                                            rows="3"
+                                            width="250px"
+                                            placeholder="Enter Address"
+                                        />
+                                    </HBox>
+                                </VBox>
+
+                                <!-- RIGHT SIDE -->
+                                <VBox
+                                    width="48%"
+                                    alignItems="Center"
+                                >
+                                    <HBox alignItems="Center">
+                                        <Label
+                                            text="Last Name"
+                                            width="120px"
+                                            required="true"
+                                        />
+                                        <Input
+                                            id="lastNameId"
+                                            value="{PatientsFormDetailsModel>/PatientsFormDetails/lastName}"
+                                            placeholder="Enter Last Name"
+                                            width="250px"
+                                        />
+                                    </HBox>
+
+                                    <HBox alignItems="Center">
+                                        <Label
+                                            text="Gender"
+                                            width="120px"
+                                        />
+                                        <Select
+                                            id="genderId"
+                                            selectedKey="{PatientsFormDetailsModel>/PatientsFormDetails/gender}"
+                                            width="250px"
+                                        >
+                                            <core:ListItem
+                                                key=""
+                                                text=""
+                                            />
+                                            <core:ListItem
+                                                key="Male"
+                                                text="Male"
+                                            />
+                                            <core:ListItem
+                                                key="Female"
+                                                text="Female"
+                                            />
+                                            <core:ListItem
+                                                key="Other"
+                                                text="Other"
+                                            />
+                                        </Select>
+                                    </HBox>
+
+                                    <HBox alignItems="Center">
+                                        <Label
+                                            text="Email ID"
+                                            width="120px"
+                                        />
+                                        <Input
+                                            id="emailId"
+                                            value="{PatientsFormDetailsModel>/PatientsFormDetails/email}"
+                                            type="Email"
+                                            width="250px"
+                                            placeholder="Enter Email"
+                                        />
+                                    </HBox>
+
+                                    <HBox alignItems="Center">
+                                        <Label
+                                            text="Blood Group"
+                                            width="120px"
+                                            required="true"
+                                        />
+                                        <Input
+                                            id="bloodGroupId"
+                                            value="{PatientsFormDetailsModel>/PatientsFormDetails/bloodGroup}"
+                                            width="250px"
+                                            placeholder="Enter Blood Group"
+                                        />
+                                    </HBox>
+
+                                    <HBox alignItems="Center">
+                                        <Label
+                                            text="Doctor"
+                                            width="120px"
+                                            required="true"
+                                        />
+                                        <Select
+                                            id="doctorId"
+                                            width="250px"
+                                            items="{DetailsModel>/DoctorDetails}"
+                                        >
+                                            <core:ListItem
+                                                key="{DetailsModel>email}"
+                                                text="{DetailsModel>firstName} {DetailsModel>lastName}"
+                                            />
+                                        </Select>
+                                    </HBox>
+                                </VBox>
+                            </HBox>
+
+                            <!-- BUTTON -->
+                            <HBox
+                                justifyContent="Center"
+                                class="sapUiMediumMarginTop"
+                            >
+                                <Button
+                                    text="Submit"
+                                    type="Emphasized"
+                                    width="150px"
+                                    press="onSubmit"
+                                />
+                            </HBox>
+                        </VBox>
+                    </Panel>
+                </IconTabFilter>
+                <IconTabFilter
+                    icon="sap-icon://multi-select"
+                    text="Appointment Patients List"
+                    iconColor="Contrast"
+                    design="Horizontal"
+                    key="list"
+                >
+                    <Panel>
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="Today's Appointments ({DetailsModel>/TodayAppointmentsCount})"
+                                />
+                               
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <List
+                            id="myList"
+                            mode="SingleSelectMaster"
+                            items="{
+                                path: 'DetailsModel>/TodayAppointments',
+                                sorter: {
+                                    path: 'appointmentDate',
+                                    descending: true
+                                }
+                            }"
+                            selectionChange="._onSelectList"
+                        >
+                            <items>
+                                <StandardListItem
+                                    title="{DetailsModel>patientName}"
+                                    description="{DetailsModel>doctorName} ({DetailsModel>doctorSpecialization})"
+                                    icon="{ path: 'DetailsModel>status', formatter: '.formatStatusIcon' }"
+                                    iconInset="false"
+                                    highlight="{ path: 'DetailsModel>status', formatter: '.formatStatusState' }"
+                                    info="{DetailsModel>status}"
+                                    infoState="{ path: 'DetailsModel>status', formatter: '.formatStatusState' }"
+                                    infoStateInverted="true"
+                                />
+                            </items>
+                        </List>
+                    </Panel>
+                </IconTabFilter>
+                <IconTabFilter
+                    icon="sap-icon://customer-and-supplier"
+                    key="admited"
+                    iconColor="Positive"
+                    design="Horizontal"
+                    text="Admited Patient List"
+                >
+                     <Panel>
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="Admitted Patients ({DetailsModel>/AdmitedPatientCount})"
+                                />
+                               
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <List
+                            id="admittedListID"
+                            mode="SingleSelectMaster"
+                            items="{
+                                path: 'DetailsModel>/AdmitedPatientData',
+                                sorter: {
+                                    path: 'appointmentDate',
+                                    descending: true
+                                }
+                            }"
+                            selectionChange="._onSelectList"
+                        >
+                            <items>
+                                <StandardListItem
+                                    title="{DetailsModel>patientName}"
+                                    description="{DetailsModel>doctorName} ({DetailsModel>doctor/specialization})"
+                                    icon="sap-icon://add-contact"
+                                    iconInset="false"
+                                    highlight="{ path: 'DetailsModel>status', formatter: '.formatStatusState' }"
+                                    info="{DetailsModel>status}"
+                                    infoState="{ path: 'DetailsModel>status', formatter: '.formatStatusState' }"
+                                    infoStateInverted="true"
+                                />
+                            </items>
+                        </List>
+                    </Panel>
+                </IconTabFilter>
+                <IconTabFilter
+                    icon="sap-icon://customer-history"
+                    design="Horizontal"
+                    iconColor="Neutral"
+                    text="Billing History"
+                    key="billing"
+                >
+                    <Text text="People content goes here ..." />
+                </IconTabFilter>
+            </items>
+        </IconTabBar>
+    </Page>
+</mvc:View>
